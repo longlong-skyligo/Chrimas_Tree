@@ -371,7 +371,8 @@ export const Scene3D: React.FC<Scene3DProps> = ({ newImages, onLoaded }) => {
         
         handLandmarker = await HandLandmarker.createFromOptions(vision, {
           baseOptions: {
-            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+            // UPDATED: Point to local model file. You must download this file to public/models/hand_landmarker.task
+            modelAssetPath: "/models/hand_landmarker.task",
             delegate: "GPU"
           },
           runningMode: "VIDEO",
@@ -384,7 +385,7 @@ export const Scene3D: React.FC<Scene3DProps> = ({ newImages, onLoaded }) => {
           videoRef.current.addEventListener("loadeddata", predictWebcam);
         }
       } catch (err) {
-        console.warn("MediaPipe failed to load. Ensure WASM files are in /public/wasm and internet is available for the model task file if not locally hosted.", err);
+        console.warn("MediaPipe failed to load. Ensure WASM files are in /public/wasm and the model file is in /public/models/hand_landmarker.task", err);
       }
     };
 
