@@ -1,0 +1,7 @@
+{
+  "name": "Grand Luxury Tree 3D",
+  "description": "An interactive 3D holiday experience with hand gesture control and photo uploads, optimized for offline intranet deployment.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
